@@ -1,6 +1,7 @@
 
 clear; close all; clc
 format long
+addpath(fullfile(fileparts(mfilename('fullpath')), 'numericalMethods'));
 
 %% Part A
 lambda = -1;
