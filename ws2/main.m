@@ -18,7 +18,7 @@ grid on;
 t_end = 5;
 f = @(x) lambda*x;
 dts = [1, 1/2, 1/4, 1/8];
-methods = {@expl_euler, @heun, @rk4};
+methods = {@numericalMethods.expl_euler, @numericalMethods.heun, @numericalMethods.rk4};
 names = {'Explicit Euler', 'Heun', 'Runge-Kutta 4'};
 markers = {'o-', 's-', '^-', 'd-'};
 t_ = linspace(0, t_end, 500);
@@ -55,7 +55,7 @@ u0 = [1; 1];
 t_end = 20;
 dt = 0.1;
 fvdp = @(u) [u(2); mu*(1 - u(1)^2)*u(2) - u(1)];
-u = heun(u0, dt, t_end, fvdp);
+u = numericalMethods.heun(u0, dt, t_end, fvdp);
 tt = 0:dt:t_end;
 
 figure
